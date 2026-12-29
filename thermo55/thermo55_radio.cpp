@@ -86,13 +86,13 @@ float receiveCelsius() {
                    ( (uint32_t)commBuffer[1] << 16) |
                    ( (uint32_t)commBuffer[2] << 8)  |
                      (uint32_t)commBuffer[3];
-  float c = (float)value / 100;
+  float c = (float)(int32_t)value / 100;
   return c;
 }
 
 // assume radio enabled
 void transmitCelsius(float c) {
-  uint32_t value = 100 * c;
+  uint32_t value = (uint32_t)(int32_t)(100 * c);
   commBuffer[0] = (value >> 24) & 0xFF;
   commBuffer[1] = (value >> 16) & 0xFF;
   commBuffer[2] = (value >> 8) & 0xFF;
@@ -134,7 +134,7 @@ bool requestCelsius(float *c) {
               ( (uint32_t)commBuffer[2] << 8)  |
                 (uint32_t)commBuffer[3];
 
-  *c = (float)value / 100.0f;
+  *c = (float)(int32_t)value / 100.0f;
   return true;
 }
 
@@ -157,7 +157,7 @@ void serviceTemperatureRequests(float tempC) {
   }
 
   // Prepare the reply payload
-  uint32_t value = (uint32_t)(tempC * 100.0f);
+  uint32_t value = (uint32_t)(int32_t)(tempC * 100.0f);
   commBuffer[0] = (value >> 24) & 0xFF;
   commBuffer[1] = (value >> 16) & 0xFF;
   commBuffer[2] = (value >> 8)  & 0xFF;
