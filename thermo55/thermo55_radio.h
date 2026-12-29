@@ -13,7 +13,7 @@ const PROGMEM uint8_t PIN_ENABLE_RADIO = A0;
 
 // radio channel (allow to override at compile time)
 #ifndef THERMO55_RADIO_CHANNEL
-  #define THERMO55_RADIO_CHANNEL 113
+  #define THERMO55_RADIO_CHANNEL 76
 #endif
 const int CHANNEL_BASE = THERMO55_RADIO_CHANNEL;
 
