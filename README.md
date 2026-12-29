@@ -86,7 +86,7 @@ Radio power selection:
 | NC  | 3 (MAX) |
 | GND | 1 (LOW) |
 
-Radio channel is hard-coded to 113. If you need to change this, you can define it at compile time using the symbol `THERMO55_RADIO_CHANNEL`.
+Radio channel defaults to 76 (2476 MHz). If you need to change this, you can define it at compile time using the symbol `THERMO55_RADIO_CHANNEL`.
 
 Radio device ID is a required arbitrary `LL` value, that is also hard-coded, but can be redefined at compile time using the symbol `THERMO55_DEVICE_ID`.
 
