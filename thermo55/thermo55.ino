@@ -158,8 +158,6 @@ void setup() {
 
   pinMode(PIN_OUT, OUTPUT);
   pinMode(PIN_OUT_, OUTPUT);
-  pinMode(PIN_THRESHOLD_FINE, INPUT);
-  pinMode(PIN_THRESHOLD_COARSE, INPUT);
   pinMode(PIN_HYSTERESIS, INPUT);
   pinMode(PIN_ALARM_DIR, INPUT_PULLUP);
   pinMode(PIN_BUTTON_, INPUT_PULLUP);
